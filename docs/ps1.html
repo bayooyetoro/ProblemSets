@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS1: The Café That Lost Its Numbers - Data Foundations</title>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/index.html">Data Foundations</a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/ps1.html">PS1</a></li>
+                <li><a href="/ps2.html">PS2</a></li>
+                <li><a href="/ps3.html">PS3</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        
+<header class="page-header">
+    <div class="header-content">
+        <nav class="breadcrumb">
+            <a href="/index.html">Home</a> &gt; <span>Problem Set 1</span>
+        </nav>
+        <h1>The Café That Lost Its Numbers</h1>
+        <div class="metadata">
+            <span class="time-estimate">3–4 hours</span>
+            
+            <span class="tag">Data Lifecycle</span>
+            
+            <span class="tag">Requirements Gathering</span>
+            
+            <span class="tag">DQ Audit</span>
+            
+        </div>
+    </div>
+</header>
+
+<div class="problem-set-wrapper">
+    <div class="problem-set-content">
+        <!-- Background Section -->
+        <section class="background-section">
+            <blockquote class="boss-quote">
+                <p>"Something is wrong. My best location — the Shoreditch branch — made less money in March than it did in February. But my staff swear they were busier. I've been tracking sales in a spreadsheet but I honestly don't know what to trust anymore. Can you figure out what's going on?"</p>
+                <footer>— Marcus, Owner, Brewed Awakenings</footer>
+            </blockquote>
+            <p>You've just been hired as a junior data analyst at Brewed Awakenings, a small coffee chain with 3 locations in London. On your first day, Marcus pulls you into a meeting and hands you a raw export from his point-of-sale system. This is everything he has.</p>
+        </section>
+
+        <!-- Dataset Section -->
+        <section class="dataset-section">
+            
+                <div class="dataset">
+                    <h2>The Dataset</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" data-target="code-main">Copy</button>
+                        <pre><code id="code-main">transaction_id, date, branch, item, quantity, unit_price, total, staff_id, payment_method
+T001, 01/03/2024, Shoreditch, Flat White, 2, 3.50, 7.00, S12, Card
+T002, 2024-03-02, shoreditch, Latte, 1, 4.00, 4.00, S12, card
+T003, 03-03-2024, Shoreditch, Croissant, 3, 2.50, , S09, Cash
+T004, 03/03/2024, Shoreditch, Flat White, 1, 3.50, 3.50, , Card
+T001, 04/03/2024, Shoreditch, Espresso, 2, 2.80, 5.60, S12, Card
+T005, 04/03/2024, SHOREDITCH, Latte, 1, 4.00, 4.50, S09, Cash
+T006, 05/03/2024, Shoreditch, Flat White, 2, 3.50, 7.00, S14, Card
+T007, , Shoreditch, Croissant, 2, 2.50, 5.00, S14, Card
+T008, 06/03/2024, Shorditch, Latte, 1, 4.00, 4.00, S09, Cash
+T009, 07/03/2024, Shoreditch, Espresso, -1, 2.80, -2.80, S12, Card
+T010, 07/03/2024, Shoreditch, Flat White, 1, 3.50, 3.50, S12,
+T011, 08/03/2024, Shoreditch, Green Tea, 2, two-fifty, 5.00, S09, Cash
+T012, 08/03/2024, Shoreditch, Latte, 1, 4.00, 4.00, S09, Cash
+T013, 09/03/2024, Shoreditch, Flat White, 999, 3.50, 3496.50, S14, Card
+T014, 10/03/2024, Shoreditch, Croissant, 1, 2.50, 2.50, S12, Card</code></pre>
+                    </div>
+                </div>
+            
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+            <h2>Tasks</h2>
+            
+            <div class="accordion-item" data-part="A">
+                <button class="accordion-header">
+                    <span class="part-label">Part A — Requirements Gathering</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Rewrite Marcus's complaint as a formal business question — one clear, answerable sentence.</li>
+                            
+                        
+                            
+                            <li>List 5 specific questions you would ask Marcus in a follow-up meeting before doing any analysis. For each question, explain <em>why</em> that information matters to the analysis.</li>
+                            
+                        
+                            
+                            <li>Define what "success" looks like. What would you need to show Marcus to prove you've answered his question?</li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="B">
+                <button class="accordion-header">
+                    <span class="part-label">Part B — Data Inventory</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>List every column in the dataset. For each one write:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    What you <em>think</em> it represents
+                                    <ul>
+                                        
+                                        <li>What data type it should be (text, number, date, category, boolean, etc.)</li>
+                                        
+                                        <li>Whether it is <em>required</em> to answer Marcus's business question or just useful context</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>Are there any columns Marcus doesn't have that you would want? List at least 3 missing data points that would strengthen the analysis, and explain why each matters.</li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="C">
+                <button class="accordion-header">
+                    <span class="part-label">Part C — Data Quality Audit</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Build a DQ Issue Log in this format:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    Row | Column Affected | Issue Type | What You Found | Why It's a Problem | Your Recommendation
+                                    <ul>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>Issue types to look for:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    Missing / Null values
+                                    <ul>
+                                        
+                                        <li>Wrong data type</li>
+                                        
+                                        <li>Inconsistent formatting</li>
+                                        
+                                        <li>Duplicate records</li>
+                                        
+                                        <li>Impossible / suspicious values</li>
+                                        
+                                        <li>Referential integrity</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>After completing the log, count how many issues fall into each category. Which issue type is most common? What does that tell you about how this data was collected?</li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="D">
+                <button class="accordion-header">
+                    <span class="part-label">Part D — Trustworthiness Verdict</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Write a short paragraph (100–150 words) addressed to Marcus that:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    States whether the dataset is currently fit for answering his question
+                                    <ul>
+                                        
+                                        <li>Names the top 3 most critical issues that must be fixed before any conclusion is drawn</li>
+                                        
+                                        <li>Does NOT make up numbers or answer the original question</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Deliverables Box -->
+        <section class="deliverables-box">
+            <h3>Deliverables</h3>
+            <ul>
+                
+                <li>Part A: Written requirements document</li>
+                
+                <li>Part B: Data inventory table</li>
+                
+                <li>Part C: Completed DQ Issue Log + issue-type summary</li>
+                
+                <li>Part D: Written verdict paragraph</li>
+                
+            </ul>
+        </section>
+
+        <!-- What Good Looks Like Box -->
+        <section class="what-good-looks-like-box">
+            <h3>✓ What Good Looks Like</h3>
+            <p>A strong submission will catch at least 10 distinct DQ issues, correctly classify the issue types, and write a requirements section that shows the student understands what information is actually needed — not just what data is available.</p>
+        </section>
+
+        <!-- Stretch Challenge (PS3 only) -->
+        
+    </div>
+
+    <!-- Sticky Sidebar (desktop only) -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ul id="toc-list"></ul>
+        </nav>
+    </aside>
+</div>
+
+<script>
+    // Generate table of contents
+    const tocList = document.getElementById('toc-list');
+    const headings = document.querySelectorAll('.problem-set-content h2, .problem-set-content h3');
+    
+    headings.forEach((heading, index) => {
+        const id = `heading-${index}`;
+        heading.id = id;
+        
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${id}`;
+        a.textContent = heading.textContent;
+        
+        li.className = heading.tagName.toLowerCase();
+        li.appendChild(a);
+        tocList.appendChild(li);
+    });
+
+    // Intersection Observer for active section highlighting
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                const tocLinks = document.querySelectorAll('.toc a');
+                tocLinks.forEach(link => {
+                    link.parentElement.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.parentElement.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    headings.forEach(heading => observer.observe(heading));
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Data Foundations Problem Sets · Built for educational use</p>
+            <p><small>Inspired by CS50, Harvard University</small></p>
+        </div>
+    </footer>
+
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

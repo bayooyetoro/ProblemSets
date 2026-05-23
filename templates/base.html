@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Data Foundations{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/index.html">Data Foundations</a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/ps1.html">PS1</a></li>
+                <li><a href="/ps2.html">PS2</a></li>
+                <li><a href="/ps3.html">PS3</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Data Foundations Problem Sets · Built for educational use</p>
+            <p><small>Inspired by CS50, Harvard University</small></p>
+        </div>
+    </footer>
+
+    {% block sidebar %}{% endblock %}
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

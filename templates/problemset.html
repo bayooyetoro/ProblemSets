@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}PS{{ ps.number }}: {{ ps.title }} - Data Foundations{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div class="header-content">
+        <nav class="breadcrumb">
+            <a href="/index.html">Home</a> &gt; <span>Problem Set {{ ps.number }}</span>
+        </nav>
+        <h1>{{ ps.title }}</h1>
+        <div class="metadata">
+            <span class="time-estimate">{{ ps.estimated_time }}</span>
+            {% for tag in ps.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</header>
+
+<div class="problem-set-wrapper">
+    <div class="problem-set-content">
+        <!-- Background Section -->
+        <section class="background-section">
+            <blockquote class="boss-quote">
+                <p>"{{ ps.boss_quote.text }}"</p>
+                <footer>— {{ ps.boss_quote.attribution }}</footer>
+            </blockquote>
+            <p>{{ ps.context }}</p>
+        </section>
+
+        <!-- Dataset Section -->
+        <section class="dataset-section">
+            {% if ps.datasets %}
+                {% for dataset in ps.datasets %}
+                <div class="dataset">
+                    <h2>{{ dataset.label }}</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" data-target="code-{{ loop.index0 }}">Copy</button>
+                        <pre><code id="code-{{ loop.index0 }}">{{ dataset.csv }}</code></pre>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="dataset">
+                    <h2>{{ ps.dataset.label }}</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" data-target="code-main">Copy</button>
+                        <pre><code id="code-main">{{ ps.dataset.csv }}</code></pre>
+                    </div>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+            <h2>Tasks</h2>
+            {% for part in ps.parts %}
+            <div class="accordion-item" data-part="{{ part.id }}">
+                <button class="accordion-header">
+                    <span class="part-label">Part {{ part.id }} — {{ part.title }}</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        {% for task in part.tasks %}
+                            {% if task is string %}
+                            <li>{{ task }}</li>
+                            {% else %}
+                            <li>
+                                {% if loop.first and loop.last %}
+                                    {{ task[0] }}
+                                {% else %}
+                                    {{ task[0] }}
+                                    <ul>
+                                        {% for subtask in task[1:] %}
+                                        <li>{{ subtask }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Deliverables Box -->
+        <section class="deliverables-box">
+            <h3>Deliverables</h3>
+            <ul>
+                {% for item in ps.deliverables %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <!-- What Good Looks Like Box -->
+        <section class="what-good-looks-like-box">
+            <h3>✓ What Good Looks Like</h3>
+            <p>{{ ps.what_good_looks_like }}</p>
+        </section>
+
+        <!-- Stretch Challenge (PS3 only) -->
+        {% if ps.stretch_challenge %}
+        <section class="stretch-challenge-box">
+            <h3>{{ ps.stretch_challenge.title }}</h3>
+            <p>{{ ps.stretch_challenge.content }}</p>
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- Sticky Sidebar (desktop only) -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ul id="toc-list"></ul>
+        </nav>
+    </aside>
+</div>
+
+<script>
+    // Generate table of contents
+    const tocList = document.getElementById('toc-list');
+    const headings = document.querySelectorAll('.problem-set-content h2, .problem-set-content h3');
+    
+    headings.forEach((heading, index) => {
+        const id = `heading-${index}`;
+        heading.id = id;
+        
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${id}`;
+        a.textContent = heading.textContent;
+        
+        li.className = heading.tagName.toLowerCase();
+        li.appendChild(a);
+        tocList.appendChild(li);
+    });
+
+    // Intersection Observer for active section highlighting
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                const tocLinks = document.querySelectorAll('.toc a');
+                tocLinks.forEach(link => {
+                    link.parentElement.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.parentElement.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    headings.forEach(heading => observer.observe(heading));
+</script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

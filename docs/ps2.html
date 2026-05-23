@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS2: The Clinic That Couldn't Count Its Patients - Data Foundations</title>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/index.html">Data Foundations</a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/ps1.html">PS1</a></li>
+                <li><a href="/ps2.html">PS2</a></li>
+                <li><a href="/ps3.html">PS3</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        
+<header class="page-header">
+    <div class="header-content">
+        <nav class="breadcrumb">
+            <a href="/index.html">Home</a> &gt; <span>Problem Set 2</span>
+        </nav>
+        <h1>The Clinic That Couldn't Count Its Patients</h1>
+        <div class="metadata">
+            <span class="time-estimate">4–5 hours</span>
+            
+            <span class="tag">Data Quality Validation</span>
+            
+            <span class="tag">Business Rules</span>
+            
+            <span class="tag">Data Types</span>
+            
+        </div>
+    </div>
+</header>
+
+<div class="problem-set-wrapper">
+    <div class="problem-set-content">
+        <!-- Background Section -->
+        <section class="background-section">
+            <blockquote class="boss-quote">
+                <p>"I'm confident we hit 300 patients. But the auditor rejected our last submission and said the data had 'integrity issues.' I don't know what that means. I just need this fixed before the deadline."</p>
+                <footer>— Priya, Admin Manager, Northgate Walk-In Clinic</footer>
+            </blockquote>
+            <p>Northgate Walk-In Clinic runs a government-funded programme. To continue receiving funding, they must submit a quarterly report proving they treated at least 300 unique patients and that no patient waited more than 4 hours from arrival to being seen. Priya compiled records from two sources: the digital booking system and a paper sign-in log typed up manually each week. You have been brought in to validate the data before re-submission.</p>
+        </section>
+
+        <!-- Dataset Section -->
+        <section class="dataset-section">
+            
+                
+                <div class="dataset">
+                    <h2>Dataset A — Digital Booking System Export</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" data-target="code-0">Copy</button>
+                        <pre><code id="code-0">patient_id, first_name, last_name, dob, registration_date, arrival_time, seen_time, wait_minutes, condition_category
+P001, James, Okafor, 15/06/1989, 2024-01-03, 09:15, 10:05, 50, Minor Injury
+P002, Amara, Singh, 1990-07-22, 2024-01-03, 09:40, 13:55, 255, Respiratory
+P003, James, Okafor, 15/06/1989, 2024-01-03, 11:00, 11:45, 45, Minor Injury
+P004, Helen, Wright, 30/02/1985, 2024-01-04, 08:30, 09:10, 40, Dermatology
+P005, Tom, Nguyen, 12/11/2009, 2024-01-04, 14:00, 14:30, 30, Minor Injury
+P006, , Davies, 05/03/1978, 2024-01-05, 10:20, 10:55, 35, Respiratory
+P007, Sarah, Chen, 22/08/1995, 2024-01-05, 16:00, 15:30, -30, Mental Health
+P008, Marcus, O'Brien, 07/01/2031, 2024-01-06, 09:00, 10:15, 75, Minor Injury
+P009, Fatima, Al-Hassan, 19/04/1983, 2024-01-06, 11:30, 13:00, 90, Dermatology
+P010, Fatima, Al-Hassan, 19/04/1983, 2024-01-07, 11:30, 13:00, 90, Dermatology
+P011, David, Park, 03/12/1967, 2024-01-07, 08:45, 09:30, 45, Respiratory
+P012, Lucy, Thornton, 28/09/2019, 2024-01-08, 10:00, 10:40, 40, Minor Injury
+P013, Raj, Patel, 14/02/1992, 2024-01-08, 13:15, 17:45, 270, Respiratory
+P014, Nora, Kim, 31/11/1988, 2024-01-09, 09:20, 10:00, 40, Dermatology
+P015, Tom, Nguyen, 12/11/2009, 2024-01-09, 15:00, 15:45, 45, Minor Injury</code></pre>
+                    </div>
+                </div>
+                
+                <div class="dataset">
+                    <h2>Dataset B — Manual Paper Log (Typed Up)</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" data-target="code-1">Copy</button>
+                        <pre><code id="code-1">log_ref, full_name, date_of_birth, visit_date, arrival, seen, category
+ML-001, James Okafor, 15/06/1989, 03/01/2024, 9:15am, 10:05am, minor injury
+ML-002, Amara Singh, 22/07/1990, 03/01/2024, 9:40am, 1:55pm, Respiratory
+ML-003, Helen Wright, 30/02/1985, 04/01/2024, 8:30am, 9:10am, derm
+ML-004, Tom Nguyen, 12/11/2009, 04/01/2024, 2:00pm, 2:30pm, Minor Injury
+ML-005, sarah chen, 22/08/1995, 05/01/2024, 4:00pm, 3:30pm, mental health
+ML-006, Fatima Al Hassan, 19/04/1983, 06/01/2024, 11:30am, 1:00pm, Dermatology
+ML-007, David Park, 03/12/1967, 07/01/2024, 8:45am, 9:30am, Respiratory
+ML-008, Raj Patel, 14/02/1992, 08/01/2024, 1:15pm, 5:45pm, respiratory
+ML-009, Oliver Bennett, 07/09/2001, 08/01/2024, 10:30am, 11:15am, Minor Injury
+ML-010, Nora Kim, 31/11/1988, 09/01/2024, 9:20am, 10:00am, Dermatology
+ML-011, Lucy Thornton, 28/09/2019, 08/01/2024, 10:00am, 10:40am, Minor Injury
+ML-012, Isabelle Moreau, 14/05/1975, 09/01/2024, 2:15pm, 3:00pm, Dermatology
+ML-013, Tom Nguyen, 12/11/2009, 09/01/2024, 3:00pm, 3:45pm, Minor Injury</code></pre>
+                    </div>
+                </div>
+                
+            
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+            <h2>Tasks</h2>
+            
+            <div class="accordion-item" data-part="A">
+                <button class="accordion-header">
+                    <span class="part-label">Part A — Define the Validation Rules</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>List every column across both datasets. For each column write:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    The correct data type
+                                    <ul>
+                                        
+                                        <li>Any business rule that applies (e.g. "seen_time must always be after arrival_time")</li>
+                                        
+                                        <li>Whether it is critical for the funding report or supplementary</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>The funding report requires unique patients and wait times under 4 hours. Write out exactly how you would define:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    "Unique patient" — what combination of fields would you use to identify a distinct person? Justify your choice.
+                                    <ul>
+                                        
+                                        <li>"Wait time" — how should it be calculated from the available data? Is the wait_minutes field trustworthy? Why or why not?</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="B">
+                <button class="accordion-header">
+                    <span class="part-label">Part B — Single-Dataset DQ Audit</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Audit Dataset A only first. Produce a DQ Issue Log. Focus especially on:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    Impossible dates (both DOB and calendar dates)
+                                    <ul>
+                                        
+                                        <li>Business rule violations (wait time logic, time sequence)</li>
+                                        
+                                        <li>Duplicate patient appearances — same visit or different visits? How do you know?</li>
+                                        
+                                        <li>Values that could cause the clinic to incorrectly pass or fail the funding threshold</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>Do the same for Dataset B. Note that formatting differences between datasets are expected — focus on issues <em>within</em> Dataset B itself.</li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="C">
+                <button class="accordion-header">
+                    <span class="part-label">Part C — Cross-Dataset Reconciliation</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Match records between Dataset A and Dataset B representing the same visit by the same patient. Table format:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    Dataset A Row | Dataset B Row | Match Confidence (High/Medium/Low) | Evidence | Discrepancy Found?
+                                    <ul>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                            
+                            <li>Identify patients who appear in one dataset but not the other. For each unmatched record, state:</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    Which dataset it is in
+                                    <ul>
+                                        
+                                        <li>Whether it should be included in the funding submission and why</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion-item" data-part="D">
+                <button class="accordion-header">
+                    <span class="part-label">Part D — Funding Report Assessment</span>
+                    <span class="chevron">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ol>
+                        
+                            
+                            <li>Based on your analysis (do not clean or fix the data — assess it as-is):</li>
+                            
+                        
+                            
+                            <li>
+                                
+                                    What is the maximum credible unique patient count you can confirm from the combined data?
+                                    <ul>
+                                        
+                                        <li>How many records have wait time violations (over 240 minutes) that would flag the clinic?</li>
+                                        
+                                        <li>Can the clinic re-submit with confidence? Write a 3-bullet recommendation to Priya.</li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                            
+                        
+                    </ol>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Deliverables Box -->
+        <section class="deliverables-box">
+            <h3>Deliverables</h3>
+            <ul>
+                
+                <li>Part A: Validation rules document</li>
+                
+                <li>Part B: Two DQ Issue Logs</li>
+                
+                <li>Part C: Reconciliation table + unmatched record analysis</li>
+                
+                <li>Part D: Funding assessment memo (bullet format is fine)</li>
+                
+            </ul>
+        </section>
+
+        <!-- What Good Looks Like Box -->
+        <section class="what-good-looks-like-box">
+            <h3>✓ What Good Looks Like</h3>
+            <p>Students must correctly identify the impossible calendar dates (Feb 30, Nov 31), the future DOB, the negative wait time, the time-sequence error (seen before arrival), the name formatting inconsistency for Fatima Al-Hassan / Al Hassan, and engage seriously with the question of what constitutes a duplicate vs. a legitimate repeat visit.</p>
+        </section>
+
+        <!-- Stretch Challenge (PS3 only) -->
+        
+    </div>
+
+    <!-- Sticky Sidebar (desktop only) -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="toc">
+            <h3>Contents</h3>
+            <ul id="toc-list"></ul>
+        </nav>
+    </aside>
+</div>
+
+<script>
+    // Generate table of contents
+    const tocList = document.getElementById('toc-list');
+    const headings = document.querySelectorAll('.problem-set-content h2, .problem-set-content h3');
+    
+    headings.forEach((heading, index) => {
+        const id = `heading-${index}`;
+        heading.id = id;
+        
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${id}`;
+        a.textContent = heading.textContent;
+        
+        li.className = heading.tagName.toLowerCase();
+        li.appendChild(a);
+        tocList.appendChild(li);
+    });
+
+    // Intersection Observer for active section highlighting
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                const tocLinks = document.querySelectorAll('.toc a');
+                tocLinks.forEach(link => {
+                    link.parentElement.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.parentElement.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    headings.forEach(heading => observer.observe(heading));
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Data Foundations Problem Sets · Built for educational use</p>
+            <p><small>Inspired by CS50, Harvard University</small></p>
+        </div>
+    </footer>
+
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
